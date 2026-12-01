@@ -14,6 +14,7 @@
   import { outline } from "$lib/survey/outline";
   import SurveyNav from "$lib/components/SurveyNav.svelte";
   import SurveyStrip from "$lib/components/SurveyStrip.svelte";
+  import NewsletterForm from "$lib/components/NewsletterForm.svelte";
 
   const def = waves[surveyMeta.wave];
   const w = def.welcome;
@@ -240,6 +241,24 @@
 <Seo path="/survey" />
 <svelte:window onresize={measureInset} />
 
+{#snippet newsletterCard()}
+  <aside
+    class="mt-12 flex flex-col gap-3 rounded-lg border bg-muted/40 px-5 py-4 md:flex-row md:items-start md:justify-between"
+    data-survey-newsletter
+  >
+    <div class="text-sm md:pt-2">
+      <p class="font-medium">Also sign up to our newsletter!</p>
+      <p class="mt-0.5 text-xs text-muted-foreground">
+        Occasional news on PyPSA releases, events and the community. It is separate from the survey
+        and never linked to your answers.
+      </p>
+    </div>
+    <div class="shrink-0 md:w-80">
+      <NewsletterForm compact hint={false} />
+    </div>
+  </aside>
+{/snippet}
+
 <Navbar />
 <div class="sr-only" aria-live="polite" data-survey-announce>{announcement}</div>
 <main>
@@ -291,6 +310,7 @@
                 : ""}</span
           >
         </p>
+        {@render newsletterCard()}
       </div>
     {:else if phase === "loadFailed"}
       <div class="mx-auto max-w-3xl" role="alert" data-survey-state="loadFailed">
@@ -418,6 +438,7 @@
             >{w.startLabel}</Button
           >
         {/if}
+        {@render newsletterCard()}
       </div>
     {/if}
   </section>
