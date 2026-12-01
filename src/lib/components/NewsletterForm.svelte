@@ -4,7 +4,7 @@
   import { TURNSTILE_SITE_KEY } from "$lib/config/meta";
   import { Turnstile } from "$lib/newsletter/turnstile";
 
-  const { compact = false }: { compact?: boolean } = $props();
+  const { compact = false, hint = true }: { compact?: boolean; hint?: boolean } = $props();
 
   const id = $props.id();
   let email = $state("");
@@ -99,7 +99,9 @@
         </Button>
       </div>
       <div bind:this={container}></div>
-      {#if compact}
+      {#if !hint}
+        <!-- The caller supplies its own text. -->
+      {:else if compact}
         <p class="text-center text-sm text-muted-foreground md:text-left">
           PyPSA news by email.
           <a href="/newsletter" class="inline-block py-2 underline">Learn more</a>

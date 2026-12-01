@@ -35,20 +35,49 @@
       "!/404.html",
     ],
   },
+  "d1_databases": [
+    {
+      "binding": "SURVEY_DB",
+      "database_name": "pypsa-survey",
+      "database_id": "00985fb4-1002-4979-8f4b-8737a29a6150",
+      "migrations_dir": "migrations",
+    },
+  ],
+  // 5 survey submissions per IP per minute, the binding stores no IP.
+  "ratelimits": [
+    { "name": "SURVEY_RATE_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+  ],
   // BREVO_API_KEY and TURNSTILE_SECRET_KEY are secrets set with `wrangler secret put`, never committed.
   "vars": {
     "BREVO_LIST_ID": "9",
     "BREVO_DOI_TEMPLATE_ID": "3",
     "BREVO_DOI_REDIRECT_URL": "https://pypsa.org/newsletter/confirmed",
   },
-  // Required by `wrangler preview` (per-branch previews in Workers Builds).
-  // Previews do not inherit top-level vars, so they are repeated here. Preview secrets
-  // live in the dashboard under the Worker's Preview base config.
+  // Required by `wrangler preview` (per-branch previews in Workers Builds). Bindings and vars are
+  // not inherited, so previews repeat them. SURVEY_TEST lets previews take responses outside the
+  // open window, into the production database, so test rows are told apart by date.
+  // Preview secrets live in the dashboard under the Worker's Preview base config.
   "previews": {
     "vars": {
+      "SURVEY_TEST": "1",
       "BREVO_LIST_ID": "9",
       "BREVO_DOI_TEMPLATE_ID": "3",
       "BREVO_DOI_REDIRECT_URL": "https://pypsa.org/newsletter/confirmed",
     },
+    "d1_databases": [
+      {
+        "binding": "SURVEY_DB",
+        "database_name": "pypsa-survey",
+        "database_id": "00985fb4-1002-4979-8f4b-8737a29a6150",
+        "migrations_dir": "migrations",
+      },
+    ],
+    "ratelimits": [
+      {
+        "name": "SURVEY_RATE_LIMIT",
+        "namespace_id": "1001",
+        "simple": { "limit": 5, "period": 60 },
+      },
+    ],
   },
 }

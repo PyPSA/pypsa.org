@@ -9,7 +9,8 @@
   import { page } from "$app/stores";
   import { mdiYoutube, mdiMastodon } from "@mdi/js";
 
-  const showSignup = $derived(!$page.url.pathname.startsWith("/newsletter"));
+  // /newsletter and /survey carry their own signup form.
+  const showSignup = $derived(!/^\/(newsletter|survey)/.test($page.url.pathname));
 </script>
 
 <footer id="footer" class="container py-24 pb-16 sm:py-32 sm:pb-24">
