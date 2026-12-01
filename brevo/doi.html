@@ -2,109 +2,110 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Confirm your PyPSA newsletter subscription</title>
   </head>
-  <body style="margin: 0; padding: 0; background-color: #f4f6f8">
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #f4f4f5;
+      font-family: Arial, Helvetica, sans-serif;
+    "
+  >
     <table
       role="presentation"
       width="100%"
       cellpadding="0"
       cellspacing="0"
-      border="0"
-      style="background-color: #f4f6f8"
+      style="background-color: #f4f4f5; padding: 24px 0"
     >
       <tr>
-        <td align="center" style="padding: 24px 12px">
+        <td align="center">
           <table
             role="presentation"
-            width="600"
+            width="560"
             cellpadding="0"
             cellspacing="0"
-            border="0"
-            style="width: 100%; max-width: 600px; background-color: #ffffff; border-radius: 6px"
+            style="max-width: 560px; width: 100%"
           >
+            <!-- Header -->
             <tr>
-              <td
-                style="
-                  padding: 24px 32px;
-                  border-bottom: 3px solid #2993b5;
-                  font-family: Arial, Helvetica, sans-serif;
-                "
-              >
-                <a href="https://pypsa.org" style="text-decoration: none; color: #111827">
-                  <img
-                    src="https://pypsa.org/favicon.png"
-                    width="40"
-                    height="40"
-                    alt="PyPSA"
-                    style="vertical-align: middle; border: 0"
-                  />
-                  <span
-                    style="
-                      vertical-align: middle;
-                      font-size: 22px;
-                      font-weight: bold;
-                      margin-left: 8px;
-                    "
-                    >PyPSA</span
-                  >
-                </a>
-              </td>
-            </tr>
-            <tr>
-              <td
-                style="
-                  padding: 32px;
-                  font-family: Arial, Helvetica, sans-serif;
-                  font-size: 16px;
-                  line-height: 24px;
-                  color: #111827;
-                "
-              >
-                <h1 style="margin: 0 0 16px; font-size: 22px; line-height: 28px">
-                  Confirm your subscription
-                </h1>
-                <p style="margin: 0 0 24px">
-                  Thanks for signing up for the PyPSA newsletter. Please confirm your email address
-                  to start receiving news about releases, events and the community.
-                </p>
-                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+              <td style="background-color: #292f36; padding: 20px 32px; border-radius: 8px 8px 0 0">
+                <table role="presentation" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td style="background-color: #2993b5; border-radius: 4px">
-                      <a
-                        href="{{ doubleoptin }}"
+                    <td style="vertical-align: middle; padding-right: 12px">
+                      <img
+                        src="https://pypsa.org/favicon.png"
+                        alt="PyPSA"
+                        width="32"
+                        height="32"
+                        style="display: block; width: 32px; height: 32px"
+                      />
+                    </td>
+                    <td style="vertical-align: middle">
+                      <span
                         style="
-                          display: inline-block;
-                          padding: 12px 24px;
-                          font-size: 16px;
-                          font-weight: bold;
+                          font-size: 18px;
+                          font-weight: 600;
                           color: #ffffff;
-                          text-decoration: none;
+                          font-family: Arial, Helvetica, sans-serif;
                         "
-                        >Confirm subscription</a
+                        >PyPSA</span
                       >
                     </td>
                   </tr>
                 </table>
-                <p style="margin: 24px 0 0; font-size: 14px; color: #6b7280">
-                  If you did not sign up, you can ignore this email and nothing will happen.
-                </p>
               </td>
             </tr>
+            <!-- Body -->
+            <tr>
+              <td style="background-color: #ffffff; padding: 32px; border-radius: 0 0 8px 8px">
+                <h1 style="margin: 0 0 16px; font-size: 20px; color: #18181b">
+                  Confirm your mailing list subscription
+                </h1>
+                <div style="font-size: 15px; line-height: 1.6; color: #3f3f46">
+                  Thanks for signing up for the PyPSA newsletter. Please confirm your email address
+                  to complete your subscription. If you didn&rsquo;t request this, you can safely
+                  ignore this email. No subscription will be created.
+                </div>
+                <!-- Brevo replaces {{ doubleoptin }} with the per-subscriber confirm URL. Do not change this tag. -->
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin: 24px 0">
+                  <tr>
+                    <td style="background-color: #d10a49; border-radius: 6px">
+                      <a
+                        href="{{ doubleoptin }}"
+                        target="_blank"
+                        style="
+                          display: inline-block;
+                          padding: 12px 24px;
+                          color: #ffffff;
+                          text-decoration: none;
+                          font-size: 15px;
+                          font-weight: 600;
+                        "
+                      >
+                        Confirm
+                      </a>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+            <!-- Footer -->
             <tr>
               <td
                 style="
-                  padding: 20px 32px;
-                  border-top: 1px solid #e5e7eb;
-                  font-family: Arial, Helvetica, sans-serif;
+                  padding: 16px 32px;
+                  text-align: center;
                   font-size: 12px;
-                  line-height: 18px;
-                  color: #6b7280;
+                  color: #a1a1aa;
+                  line-height: 1.8;
                 "
               >
-                PyPSA Labs gGmbH, Mertensstr. 16A, 13587 Berlin<br />
-                <a href="https://pypsa.org/privacy" style="color: #237a92">Privacy</a>
+                This is an automated message. Please do not reply.<br />
+                <a href="https://pypsa.org" style="color: #71717a">pypsa.org</a> &middot;
+                <a href="https://pypsa.org/privacy" style="color: #71717a">Privacy Policy</a>
               </td>
             </tr>
           </table>

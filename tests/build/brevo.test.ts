@@ -18,12 +18,13 @@ describe("brevo templates and scripts", () => {
     expect(html).toContain("<!-- CONTENT -->");
   });
 
-  it("both templates link the privacy page and carry the postal line", () => {
-    for (const f of ["brevo/doi.html", "brevo/campaign.html"]) {
-      const html = read(f);
-      expect(html, f).toContain("https://pypsa.org/privacy");
-      expect(html, f).toContain("PyPSA Labs gGmbH, Mertensstr. 16A, 13587 Berlin");
-    }
+  it("both templates link the privacy page", () => {
+    for (const f of ["brevo/doi.html", "brevo/campaign.html"])
+      expect(read(f), f).toContain("https://pypsa.org/privacy");
+  });
+
+  it("campaign template carries the postal line", () => {
+    expect(read("brevo/campaign.html")).toContain("PyPSA Labs gGmbH, Mertensstr. 16A, 13587 Berlin");
   });
 
   it("mentions no pypsalabs anywhere under brevo/ or in the scripts", () => {

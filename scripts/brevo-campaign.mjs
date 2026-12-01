@@ -19,7 +19,7 @@ if (!htmlPath || !subject) {
 
 const apiKey = need("BREVO_API_KEY");
 const listId = Number(need("BREVO_LIST_ID"));
-const senderId = Number(need("BREVO_SENDER_ID"));
+const sender = { name: "PyPSA", email: "noreply@news.pypsa.org" };
 const replyTo = process.env.BREVO_REPLY_TO || "contact@pypsa.org";
 
 const MARKER = "<!-- CONTENT -->";
@@ -43,7 +43,7 @@ const res = await fetch("https://api.brevo.com/v3/emailCampaigns", {
   body: JSON.stringify({
     name: subject,
     subject,
-    sender: { id: senderId },
+    sender,
     replyTo,
     htmlContent,
     recipients: { listIds: [listId] },
