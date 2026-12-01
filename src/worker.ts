@@ -3,8 +3,9 @@
 import { mdPathOf } from "./lib/site/md-path";
 import { securityHeaders } from "./worker-headers";
 import { handleSurvey, type SurveyEnv } from "./worker-survey";
+import { handleNewsletter, type NewsletterEnv } from "./worker-newsletter";
 
-interface Env extends SurveyEnv {
+interface Env extends SurveyEnv, NewsletterEnv {
   ASSETS: { fetch(req: Request): Promise<Response> };
 }
 
@@ -66,6 +67,13 @@ export default {
     const url = new URL(request.url);
     if (/^\/api\/survey\/?$/.test(url.pathname))
       return finish(await handleSurvey(request, env), url.pathname);
+    if (url.pathname === "/api/newsletter") {
+      if (request.method === "POST") return handleNewsletter(request, env);
+      return new Response("Method Not Allowed", {
+        status: 405,
+        headers: { ...securityHeaders(url.pathname), Allow: "POST", "Cache-Control": "no-store" },
+      });
+    }
     const negotiable =
       (request.method === "GET" || request.method === "HEAD") && !hasExtension(url.pathname);
     if (negotiable && wantsMarkdown(request)) return markdown(request, env, url);
