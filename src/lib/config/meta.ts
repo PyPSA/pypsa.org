@@ -33,6 +33,9 @@ export const siteConfig = {
   ],
 };
 
+/** Public Turnstile site key of the pypsa.org widget. */
+export const TURNSTILE_SITE_KEY = "0x4AAAAAAGbIkDLIeRbckFPh";
+
 /** Production URL for a route path, where only `/` keeps its slash. */
 export const absoluteUrl = (path: string) =>
   path === "/" ? `${siteConfig.url}/` : siteConfig.url + path;

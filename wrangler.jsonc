@@ -30,10 +30,25 @@
       // Markdown mirrors requested by their own URL.
       "!/*.md",
       "!/events/*.md",
+      "!/newsletter/*.md",
       // Served by not_found_handling.
       "!/404.html",
     ],
   },
+  // BREVO_API_KEY and TURNSTILE_SECRET_KEY are secrets set with `wrangler secret put`, never committed.
+  "vars": {
+    "BREVO_LIST_ID": "9",
+    "BREVO_DOI_TEMPLATE_ID": "3",
+    "BREVO_DOI_REDIRECT_URL": "https://pypsa.org/newsletter/confirmed",
+  },
   // Required by `wrangler preview` (per-branch previews in Workers Builds).
-  "previews": {},
+  // Previews do not inherit top-level vars, so they are repeated here. Preview secrets
+  // live in the dashboard under the Worker's Preview base config.
+  "previews": {
+    "vars": {
+      "BREVO_LIST_ID": "9",
+      "BREVO_DOI_TEMPLATE_ID": "3",
+      "BREVO_DOI_REDIRECT_URL": "https://pypsa.org/newsletter/confirmed",
+    },
+  },
 }
