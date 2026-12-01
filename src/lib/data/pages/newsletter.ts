@@ -3,20 +3,10 @@ import type { PageData } from "./types";
 export const newsletterPage: PageData = {
   eyebrow: "Community",
   title: "Newsletter",
-  lead: ["News from the PyPSA community, straight to your inbox."],
-  sections: [
-    {
-      id: "about",
-      heading: "What you get",
-      paragraphs: [
-        [
-          "Occasional emails about new PyPSA releases, upcoming events and community news. You can unsubscribe at any time with the link in every email. See the ",
-          { label: "privacy policy", href: "/privacy" },
-          " for details.",
-        ],
-      ],
-    },
+  lead: [
+    "Occasional updates on PyPSA releases, events and the community. We only email when there is something to say.",
   ],
+  sections: [],
 };
 
 export const newsletterConfirmedPage: PageData = {

@@ -106,7 +106,7 @@
         </p>
       {:else}
         <p class="text-sm text-muted-foreground">
-          We email you a confirmation link first. Unsubscribe at any time.
+          See our <a href="/privacy" class="underline">Privacy Policy</a>.
         </p>
       {/if}
       <p aria-live="polite" class="text-xs text-muted-foreground">
