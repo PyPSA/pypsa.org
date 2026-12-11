@@ -4,6 +4,12 @@
   import Icon from "$lib/components/Icon.svelte";
   import GithubIcon from "$lib/icons/GithubIcon.svelte";
   import { onMount, onDestroy } from "svelte";
+  import {
+    stepNext,
+    stepPrev,
+    visibleCount as visibleCountFor,
+    wheelDirection,
+  } from "$lib/carousel";
   import { base } from "$app/paths";
   import { imageSize } from "$lib/images";
   import { DOCS_BASE_URL } from "$lib/config";
@@ -46,14 +52,7 @@
   function updateWindowSize() {
     if (typeof window === "undefined") return;
     windowWidth = window.innerWidth;
-
-    if (windowWidth < 640) {
-      visibleCount = 1;
-    } else if (windowWidth < 1024) {
-      visibleCount = 2;
-    } else {
-      visibleCount = 3;
-    }
+    visibleCount = visibleCountFor(windowWidth);
   }
 
   function stopAutoPlay() {
@@ -70,26 +69,23 @@
       return;
     }
 
-    const deltaX = event.deltaX;
-    const deltaY = event.deltaY;
+    const dir = wheelDirection(event.deltaX, event.deltaY);
+    if (!dir) return;
 
-    // Check if horizontal scroll is dominant
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
-      event.preventDefault();
-      isScrolling = true;
+    event.preventDefault();
+    isScrolling = true;
 
-      if (deltaX > 0) {
-        showNext();
-      } else {
-        showPrev();
-      }
-
-      stopAutoPlay();
-
-      setTimeout(() => {
-        isScrolling = false;
-      }, 600);
+    if (dir === "next") {
+      showNext();
+    } else {
+      showPrev();
     }
+
+    stopAutoPlay();
+
+    setTimeout(() => {
+      isScrolling = false;
+    }, 600);
   }
 
   onMount(() => {
@@ -153,11 +149,11 @@
   });
 
   function showNext() {
-    if (projects.length <= visibleCount) return;
-    carouselIndex++;
+    const step = stepNext(carouselIndex, projects.length, visibleCount);
+    if (!step) return;
+    carouselIndex = step.index;
 
-    // Reset to beginning after animation completes
-    if (carouselIndex >= projects.length) {
+    if (step.snapBack) {
       setTimeout(() => {
         isTransitioning = false;
         carouselIndex = 0;
@@ -169,17 +165,18 @@
   }
 
   function showPrev() {
-    if (projects.length <= visibleCount) return;
+    const step = stepPrev(carouselIndex, projects.length, visibleCount);
+    if (!step) return;
 
-    if (carouselIndex === 0) {
+    if (step.snapBack) {
       isTransitioning = false;
-      carouselIndex = projects.length;
+      carouselIndex = step.index;
       setTimeout(() => {
         isTransitioning = true;
         carouselIndex--;
       }, 50);
     } else {
-      carouselIndex--;
+      carouselIndex = step.index;
     }
   }
 
