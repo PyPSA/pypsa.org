@@ -7,6 +7,7 @@
   import { imageSize } from "$lib/images";
   import { onMount, onDestroy } from "svelte";
   import { ecosystemProjects, ecosystemSection } from "$lib/data/home/ecosystem";
+  import { CarouselPager, visibleCountForWidth } from "$lib/carousel/pager";
 
   const projects = ecosystemProjects.map((p) => ({
     ...p,
@@ -25,63 +26,30 @@
 
   let carouselIndex = 0; // Start with Atlite (index 0) on left, PyPSA (index 1) in middle, Linopy (index 2) on right
   let carouselElement: HTMLElement;
-  let isScrolling = false;
-
-  // Track window width for responsive behavior
-  let windowWidth = typeof window !== "undefined" ? window.innerWidth : 1024;
   let visibleCount = 3;
+  let isTransitioning = true;
+
+  const pager = new CarouselPager({
+    length: projects.length,
+    onChange: (s) => {
+      carouselIndex = s.index;
+      isTransitioning = s.transitioning;
+    },
+  });
 
   function updateWindowSize() {
     if (typeof window === "undefined") return;
-    windowWidth = window.innerWidth;
-
-    // Match Features section breakpoints:
-    // 1 col (< 640px), 2 col (640px - 1024px), 3 col (>= 1024px)
-    if (windowWidth < 640) {
-      visibleCount = 1;
-    } else if (windowWidth < 1024) {
-      visibleCount = 2;
-    } else {
-      visibleCount = 3;
-    }
+    // Match Features section breakpoints
+    visibleCount = visibleCountForWidth(window.innerWidth);
   }
 
-  let autoPlayInterval: ReturnType<typeof setInterval> | null = null;
-  let autoPlayEnabled = true;
-
   function stopAutoPlay() {
-    autoPlayEnabled = false;
-    if (autoPlayInterval) {
-      clearInterval(autoPlayInterval);
-      autoPlayInterval = null;
-    }
+    pager.stopAutoplay();
   }
 
   function handleWheel(event: WheelEvent) {
-    if (isScrolling) {
+    if (pager.wheel(event.deltaX, event.deltaY, visibleCount) !== "ignored") {
       event.preventDefault();
-      return;
-    }
-
-    const deltaX = event.deltaX;
-    const deltaY = event.deltaY;
-
-    // Check if horizontal scroll is dominant
-    if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(deltaX) > 10) {
-      event.preventDefault();
-      isScrolling = true;
-
-      if (deltaX > 0) {
-        showNext();
-      } else {
-        showPrev();
-      }
-
-      stopAutoPlay();
-
-      setTimeout(() => {
-        isScrolling = false;
-      }, 600);
     }
   }
 
@@ -94,12 +62,7 @@
       carouselElement.addEventListener("wheel", handleWheel, { passive: false });
     }
 
-    // Start auto-play carousel every 5 seconds
-    autoPlayInterval = setInterval(() => {
-      if (autoPlayEnabled) {
-        showNext();
-      }
-    }, 5000);
+    pager.startAutoplay(() => visibleCount);
 
     return () => {
       window.removeEventListener("resize", updateWindowSize);
@@ -110,42 +73,15 @@
   });
 
   onDestroy(() => {
-    if (autoPlayInterval) {
-      clearInterval(autoPlayInterval);
-    }
+    pager.destroy();
   });
 
-  let isTransitioning = true;
-
   function showNext() {
-    if (projects.length <= visibleCount) return;
-    carouselIndex++;
-
-    // Reset to beginning after animation completes
-    if (carouselIndex >= projects.length) {
-      setTimeout(() => {
-        isTransitioning = false;
-        carouselIndex = 0;
-        setTimeout(() => {
-          isTransitioning = true;
-        }, 50);
-      }, 500);
-    }
+    pager.next(visibleCount);
   }
 
   function showPrev() {
-    if (projects.length <= visibleCount) return;
-
-    if (carouselIndex === 0) {
-      isTransitioning = false;
-      carouselIndex = projects.length;
-      setTimeout(() => {
-        isTransitioning = true;
-        carouselIndex--;
-      }, 50);
-    } else {
-      carouselIndex--;
-    }
+    pager.prev(visibleCount);
   }
 
   function accentStyle(_name: string) {
@@ -296,7 +232,7 @@
             type="button"
             on:click={() => {
               stopAutoPlay();
-              carouselIndex = index;
+              pager.goTo(index);
             }}
             class="w-6 h-6 flex items-center justify-center"
             aria-label="Go to {project.name}"
