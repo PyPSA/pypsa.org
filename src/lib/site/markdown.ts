@@ -1,7 +1,7 @@
 import { siteConfig, absoluteUrl } from "$lib/config/meta";
 import { eventsData, type EventData, type AgendaItem } from "$lib/data/events";
 import { roadmapData } from "$lib/data/roadmap";
-import { contributorsData } from "$lib/data/contributors";
+import { contributors } from "$lib/contributors/list";
 import { referencesData } from "$lib/data/references";
 import { hero } from "$lib/data/home/hero";
 import { featuresSection, featureCategories, featureTabs } from "$lib/data/home/features";
@@ -157,10 +157,10 @@ function homeMarkdown(): string {
 
   blocks.push(
     `## ${communitySection.heading}\n`,
-    `${communitySection.lead}. ${contributorsData.length} contributors are listed on the site; ` +
+    `${communitySection.lead}. ${contributors.length} contributors are listed on the site; ` +
       `the most active are:\n`
   );
-  const top = [...contributorsData]
+  const top = [...contributors]
     .sort((a, b) => (b.totalContributions || 0) - (a.totalContributions || 0))
     .slice(0, HOME_CONTRIBUTORS);
   blocks.push(

@@ -9,7 +9,8 @@
   import DiscordIcon from "$lib/icons/DiscordIcon.svelte";
   import Icon from "$lib/components/Icon.svelte";
 
-  import { contributorsData, dataTimestamp } from "$lib/data/contributors";
+  import { contributors } from "$lib/contributors/list";
+  import { dataTimestamp } from "$lib/data/contributors";
   import { browser } from "$app/environment";
 
   // Props
@@ -32,7 +33,7 @@
   }: Props = $props();
 
   // Sort contributors by total contributions (descending), but always put Tom Brown first
-  const sortedByContributions = [...contributorsData].sort((a, b) => {
+  const sortedByContributions = [...contributors].sort((a, b) => {
     // Always put Tom Brown first
     if (a.firstName === "Tom" && a.lastName === "Brown") return -1;
     if (b.firstName === "Tom" && b.lastName === "Brown") return 1;
@@ -160,7 +161,7 @@
   // Filter and sort contributors based on selected repository
   const filteredList = $derived(
     selectedRepo
-      ? contributorsData
+      ? contributors
           .filter((c) => {
             const repoPath = repoMap[selectedRepo as string];
             return (
@@ -413,7 +414,7 @@
         class="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-8 gap-3 md:gap-4 justify-center relative"
       >
         {#key currentPage}
-          {#each currentContributors as { imageUrl, firstName, lastName, socialNetworks, totalContributions, totalMergedPrs, totalIssuesCreated, totalReviews, topRepos }, index (firstName + "-" + lastName)}
+          {#each currentContributors as { imageUrl, firstName, lastName, socialNetworks, totalContributions, totalMergedPrs, totalIssuesCreated, totalReviews, topRepos }, index (imageUrl)}
             {@const delay = index * 50}
             <div
               class="carousel-item contributor-item group/card"
