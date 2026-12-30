@@ -83,18 +83,12 @@
     // 1 col (< 640px): max 2 rows = 2 items
     // 2 col (640px - 1024px): max 3 rows = 6 items
     // 4 col (>= 1024px): max 4 rows = 16 items
-    if (windowWidth < 640) {
-      featuresPerPage = 2;
-    } else if (windowWidth < 1024) {
-      featuresPerPage = 6;
-    } else {
-      featuresPerPage = 16;
-    }
+    const perPage = windowWidth < 640 ? 2 : windowWidth < 1024 ? 6 : 16;
+    if (perPage === featuresPerPage) return;
+    featuresPerPage = perPage;
 
-    // Reset to first page when switching tabs or screen size
-    if (currentPage > 0) {
-      currentPage = 0;
-    }
+    // Reset to first page only when the page size changes
+    currentPage = 0;
   }
 
   onMount(() => {
