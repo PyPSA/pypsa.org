@@ -40,8 +40,22 @@
   // External documentation link
   const docsLink: RouteProps = { href: DOCS_BASE_URL, label: "Docs" };
 
+  const activeClass = "bg-primary/10 text-primary dark:text-foreground border border-primary/20";
+
   let isOpen = false;
   let activeSection = "";
+
+  function closeMenu() {
+    isOpen = false;
+  }
+
+  let menuEntries: HTMLElement;
+
+  // The dialog's own autofocus skips links and would start at the theme toggle.
+  function focusFirstEntry(event: Event) {
+    event.preventDefault();
+    menuEntries.querySelector("a")?.focus();
+  }
 
   // Track scroll position to highlight active section
   function updateActiveSection() {
@@ -101,12 +115,13 @@
 
       <SheetContent
         side="left"
+        onOpenAutoFocus={focusFirstEntry}
         class="flex flex-col justify-between rounded-tr-2xl rounded-br-2xl bg-card"
       >
         <div>
           <SheetHeader class="mb-4 ml-4">
             <SheetTitle class="flex items-center">
-              <a href="/" class="flex items-center">
+              <a href="/" on:click={closeMenu} class="flex items-center">
                 <img
                   src="/img/pypsa-logo.svg"
                   alt="PyPSA Logo"
@@ -121,52 +136,57 @@
             </SheetTitle>
           </SheetHeader>
 
-          <div class="flex flex-col gap-2">
+          <div bind:this={menuEntries} class="flex flex-col gap-2">
             {#each sectionLinks as { href, label } (href)}
               {@const sectionId = href.split("#")[1]}
-              <a on:click={() => (isOpen = false)} {href}>
-                <Button
-                  variant="ghost"
-                  class="justify-start text-base w-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground {activeSection ===
-                  sectionId
-                    ? 'bg-primary/10 text-primary dark:text-foreground border border-primary/20'
-                    : ''}"
-                >
-                  {label}
-                </Button>
-              </a>
+              <Button
+                variant="ghost"
+                {href}
+                onclick={closeMenu}
+                class="justify-start text-base w-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground {activeSection ===
+                sectionId
+                  ? activeClass
+                  : ''}"
+              >
+                {label}
+              </Button>
             {/each}
 
             <Separator class="my-1" />
 
-            {#each [roadmapLink, eventsLink] as { href, label } (href)}
-              <a on:click={() => (isOpen = false)} {href}>
-                <Button
-                  variant="ghost"
-                  class="justify-start text-base w-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground {pathname ===
-                  href
-                    ? 'bg-primary/10 text-primary dark:text-foreground border border-primary/20'
-                    : ''}"
-                >
-                  {label}
-                </Button>
-              </a>
-            {/each}
+            <Button
+              variant="ghost"
+              href={roadmapLink.href}
+              onclick={closeMenu}
+              class="justify-start text-base w-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground {onRoadmap
+                ? activeClass
+                : ''}"
+            >
+              {roadmapLink.label}
+            </Button>
 
-            <a
-              on:click={() => (isOpen = false)}
+            <Button
+              variant="ghost"
+              href={eventsLink.href}
+              onclick={closeMenu}
+              class="justify-start text-base w-full transition-all duration-300 hover:bg-primary hover:text-primary-foreground {onEvent
+                ? activeClass
+                : ''}"
+            >
+              {eventsLink.label}
+            </Button>
+
+            <Button
+              variant="ghost"
               href={docsLink.href}
               target="_blank"
               rel="noopener noreferrer"
+              onclick={closeMenu}
+              class="justify-start text-base w-full transition-all duration-300 hover:bg-[#098754] hover:text-white"
             >
-              <Button
-                variant="ghost"
-                class="justify-start text-base w-full transition-all duration-300 hover:bg-[#098754] hover:text-white"
-              >
-                {docsLink.label}
-                <Icon name="external-link" class="ml-1 size-3" />
-              </Button>
-            </a>
+              {docsLink.label}
+              <Icon name="external-link" class="ml-1 size-3" />
+            </Button>
           </div>
         </div>
 
@@ -186,9 +206,7 @@
         class="{buttonVariants({
           variant: 'ghost',
           size: 'default',
-        })} transition-all duration-300 {activeSection === sectionId
-          ? 'bg-primary/10 text-primary dark:text-foreground border border-primary/20'
-          : ''}"
+        })} transition-all duration-300 {activeSection === sectionId ? activeClass : ''}"
       >
         {label}
       </a>
@@ -203,9 +221,7 @@
       class="{buttonVariants({
         variant: 'ghost',
         size: 'default',
-      })} transition-all duration-300 {onRoadmap
-        ? 'bg-primary/10 text-primary dark:text-foreground border border-primary/20'
-        : ''}"
+      })} transition-all duration-300 {onRoadmap ? activeClass : ''}"
     >
       {roadmapLink.label}
     </a>
@@ -216,9 +232,7 @@
       class="{buttonVariants({
         variant: 'ghost',
         size: 'default',
-      })} transition-all duration-300 {onEvent
-        ? 'bg-primary/10 text-primary dark:text-foreground border border-primary/20'
-        : ''}"
+      })} transition-all duration-300 {onEvent ? activeClass : ''}"
     >
       {eventsLink.label}
     </a>
